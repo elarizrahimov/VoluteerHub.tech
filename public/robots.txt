@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /kabinet
+Disallow: /daxil-ol
+Disallow: /qeydiyyat
+Disallow: /teskilat-paneli
+Disallow: /teskilat-qeydiyyati
+Disallow: /sifre-yenile
+
+Sitemap: https://volunteerhub.tech/sitemap.xml

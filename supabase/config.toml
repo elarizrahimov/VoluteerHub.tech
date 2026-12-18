@@ -1,0 +1,8 @@
+[functions.admin-user-actions]
+verify_jwt = true
+
+[functions.delete-own-account]
+verify_jwt = true
+
+[functions.auth-login]
+verify_jwt = false
