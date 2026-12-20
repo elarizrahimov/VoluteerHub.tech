@@ -24,7 +24,7 @@ export async function submitApplication(programId, message = '') {
   if (programError) { logApplicationError(programError); backendWarning(programError); throw new Error('Elanın məlumatlarını yoxlamaq mümkün olmadı.') }
   if (!program) throw new Error('Elan tapılmadı.')
   const today = new Date().toISOString().slice(0,10)
-  const status = program.deadline && program.deadline < today ? 'closed' : program.status === 'closed' ? 'closed' : program.start_date && program.start_date > today ? 'upcoming' : 'active'
+  const status = program.status !== 'active' || (program.deadline && program.deadline < today) ? 'closed' : 'active'
   if (status !== 'active') throw new Error(status === 'upcoming' ? 'Qəbul tezliklə başlayacaq.' : 'Müraciət müddəti bitib.')
   const { error } = await supabase.from('applications').insert({ user_id: user.id, program_id: program.id, status: 'gözləyir', message })
   if (error) {
